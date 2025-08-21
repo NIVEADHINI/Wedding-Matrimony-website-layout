@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wedding Matrimony</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #140d60;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 45px;
+      margin-right: 10px;
+    }
+
+    .logo-text {
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .nav-items {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-items a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .nav-items a:hover {
+      background-color: #ADD8E6;
+      border: 1px solid #0056b3;
+    }
+
+    /* Cards */
+    .card {
+      position: fixed;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #e6f2ff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 600px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .close-btn {
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .faq-container, .contact-container {
+      border: 2px solid #d6b3ff;
+      margin-top: 15px;
+      padding: 10px;
+      background-color: white;
+    }
+
+    .faq-item {
+      margin-bottom: 10px;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: bold;
+      color: black;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 5px;
+      color:black;
+    }
+
+    .contact-form {
+      display: flex;
+      gap: 20px;
+    }
+
+    .contact-form img {
+      width: 200px;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .form-fields {
+      flex: 1;
+    }
+
+    .form-fields label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: black;
+    }
+
+    .form-fields input, .form-fields textarea {
+      width: 100%;
+      padding: 8px;
+      background-color: #e0e0e0;
+      border: none;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+
+    .send-btn {
+      margin-top: 10px;
+      background-color: #007BFF;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Hidden by default */
+    #faqCard, #contactCard {
+      display: none;
+    }
+    /* Mobile Devices (max-width: 600px) */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-items {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .nav-items a {
+    width: 100%;
+    text-align: left;
+  }
+
+  .logo-text {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
+  .card {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .contact-form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-form img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+  }
+
+  .form-fields {
+    width: 100%;
+  }
+
+  .form-fields label {
+    float: none;
+    text-align: left;
+  }
+}
+
+/* Tablets (max-width: 900px) */
+@media (max-width: 900px) {
+  .nav-items {
+    gap: 15px;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .contact-form {
+    flex-direction: column;
+  }
+
+  .form-fields {
+    width: 100%;
+  }
+}
+/* Main Navbar */
+.main-navbar {
+  background-color: #e4e4e9;
+  color: #141D60;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo-text1 {
+  font-weight: bold;
+  font-size: 20px;
+  color: #141D60;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #0d1340;
+}
+
+.register-btn {
+  background-color: #141D60;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.register-btn:hover {
+  background-color: #0d1340;
+}
+
+/* Explore Card */
+.explore-card {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  border: 2px solid #141D60;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 1000px;
+  padding: 20px;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.explore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.explore-title {
+  text-align: center;
+  color: #141D60;
+  flex: 1;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  color: #141D60;
+}
+
+/* Grid Layout */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Explore Items */
+.explore-item {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #141D60;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.explore-item:hover {
+  transform: scale(1.03);
+}
+
+.explore-item img {
+  width: 100%;
+  height: 180px; /* Fixed height for uniformity */
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.explore-item h3 {
+  margin: 5px 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.explore-item p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.explore-item button {
+  background-color: #141D60;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.explore-item button:hover {
+  background-color: #0d1340;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .main-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-right {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-card {
+    width: 95%;
+  }
+}
+.footer {
+  background-color: #141D60;
+  color: white;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.footer-column {
+  flex: 1 1 200px;
+  margin: 10px;
+}
+
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: white;
+}
+
+.footer-column p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer-column i {
+  margin-right: 8px;
+}
+
+.social-icons img
+{
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  vertical-align: middle;
+  border-radius: 5px;
+}
+.app-icons img {
+  width: 100px;
+  height: 50px;
+  margin-right: 10px;
+  vertical-align: middle;
+  border-radius: 5px;
+}
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-column {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .social-icons img,
+  .app-icons img {
+    width: 40px;
+    height: 40px;
+    margin-right: 15px;
+  }
+
+  .footer-column h3 {
+    font-size: 16px;
+  }
+
+  .footer-column p {
+    font-size: 13px;
+  }
+}
+/* Section Background */
+.register-section {
+  background-color: transparent;
+  padding: 40px 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Title Styling */
+.register-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.free-text {
+  color: black;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.register-text {
+  color: #140d60;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* Center Image */
+.center-image {
+  width: 300px;
+  height: 100px;
+  margin: 0;
+}
+
+/* Container Styling */
+.register-container {
+  background-color: transparent;
+  border: 2px solid black;
+  box-shadow: 0 0 10px #555;
+  padding: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+/* Section Headings */
+.section-heading {
+  text-align: center;
+  color: black;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Form Columns */
+.form-columns {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.form-column {
+  flex: 1 1 300px;
+  text-align: left;
+}
+
+.form-column label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.form-column input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #8b8888;
+  border-radius: 5px;
+  background-color: #eeebf1;
+  color: black;
+}
+
+/* Upload Section */
+.upload-section {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.upload-row {
+  margin-bottom: 15px;
+}
+
+.upload-btn {
+  background-color: grey;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+/* Submit Button */
+.submit-section {
+  text-align: center;
+}
+
+.submit-btn {
+  background-color: #141D60;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .form-columns {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-column {
+    width: 100%;
+  }
+
+  .center-image {
+    width: 100px;
+  }
+
+  .register-title {
+    font-size: 22px;
+  }
+
+  .upload-section {
+    text-align: center;
+  }
+
+  .upload-btn {
+    display: block;
+    margin: 10px auto;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo">
+      <div class="logo-text">Wedding Matrimony</div>
+    </div>
+    <div class="nav-items">
+      <a href="about.html">About</a>
+      <a href="#" onclick="showFAQ()">FAQ</a>
+      <a href="#" onclick="showContact()">Contact</a>
+      <a href="acc.html">👤</a>
+    </div>
+  </div>
+
+  <!-- FAQ Card -->
+  <div id="faqCard" class="card">
+    <div class="card-header">
+      <div>Frequently Asked Questions</div>
+      <div class="close-btn" onclick="closeFAQ()">X</div>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">How Matrimony Work? <span>+</span></div>
+        <div class="faq-answer">Printing and typesetting industry?</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Why do we use it? <span>+</span></div>
+        <div class="faq-answer">There are many variations of passages?</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Where can I get Some? <span>+</span></div>
+        <div class="faq-answer">You can find it online or in design libraries.</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Where Can I get? <span>+</span></div>
+        <div class="faq-answer">You can find it online or in design libraries.</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Ther is many Numbers of customer? <span>+</span></div>
+        <div class="faq-answer">You can find it online or in design libraries.</div>
+      </div>
+      <hr>
+    </div>
+  </div>
+
+  <!-- Contact Card -->
+  <div id="contactCard" class="card">
+    <div class="card-header">
+      <div style="color: #007BFF;">CONTACT TO US EASY AND FAST</div>
+      <div class="close-btn" onclick="closeContact()">X</div>
+    </div>
+    <div class="contact-container">
+      <div class="contact-form">
+        <img src="c1.jpeg" alt="Contact Image">
+        <div class="form-fields">
+          <label>Name</label>
+          <input type="text">
+          <label>Phone</label>
+          <input type="text">
+          <label type="text">Mail-Id</label>
+          <input type="text">
+          <label>Message</label>
+          <textarea rows="4"></textarea>
+          <button class="send-btn">Send Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Navigation Bar -->
+<div class="main-navbar">
+  <div class="navbar-left">
+    <img src="logo.png" alt="Logo" class="logo-img">
+    <span class="logo-text1">Wedding Matrimony</span>
+  </div>
+  <div class="navbar-right">
+    <div class="nav-item" onclick="toggleExploreCard()">Explore ▼</div>
+    <a href="plans.html" class="nav-item">Plans</a>
+    <a href="gall.html" class="nav-item">Gallery</a>
+<a href="dash.html" class="nav-item">Dashboard</a>
+<a href="reg.html" class="register-btn">Registration</a>
+  </div>
+</div>
+
+<!-- Explore Dropdown Card -->
+<div id="exploreCard" class="explore-card">
+  <div class="explore-header">
+    <div class="close-btn" onclick="closeExploreCard()">X</div>
+    <h2 class="explore-title">Explore Categories</h2>
+  </div>
+  <div class="explore-grid">
+    <div class="explore-item rainbow">
+      <img src="n11.png" alt="Profile">
+      <h3>Browser Profile</h3>
+      <p>1200000+ Profiles</p>
+      <button>More Details</button>
+    </div>
+    <div class="explore-item rainbow">
+      <img src="n2.webp" alt="Wedding">
+      <h3>Wedding Page</h3>
+      <p>Make Reservation</p>
+      <button>More Details</button>
+    </div>
+    <div class="explore-item rainbow">
+      <img src="n3.webp" alt="Services">
+      <h3>All Service</h3>
+      <p>Catering, Stage Decore, Etc.</p>
+      <button>More Details</button>
+    </div>
+    <div class="explore-item rainbow">
+      <img src="n4.png" alt="Join">
+      <h3>Join Us</h3>
+      <p>Join Us for More</p>
+      <button>More Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- FREE REGISTER Section -->
+<section class="register-section">
+  <h2 class="register-title">
+    <span class="free-text">FREE</span>
+    <span class="register-text">REGISTER</span>
+  </h2>
+
+  <img src="r1.png" alt="Center Image" class="center-image">
+
+  <div class="register-container">
+    <h3 class="section-heading">Personal Information</h3>
+    <div class="form-columns">
+      <div class="form-column">
+        <label>Name</label><input type="text"><br>
+        <label>Age</label><input type="text"><br>
+        <label>Father's Name</label><input type="text"><br>
+        <label>PIN Code</label><input type="text"><br>
+        <label>Caste</label><input type="text"><br>
+        <label>Mobile Number</label><input type="text"><br>
+        <label>Raasi</label><input type="text"><br>
+      </div>
+
+      <div class="form-column">
+        <label>Date of Birth</label><input type="text"><br>
+        <label>Gender</label><input type="text"><br>
+        <label>Mother's Name</label><input type="text"><br>
+        <label>Address</label><input type="text"><br>
+        <label>District</label><input type="text"><br>
+        <label>Religion</label><input type="text"><br>
+        <label>Mail-id</label><input type="text"><br>
+        <label>Raasi</label><input type="text"><br>
+      </div>
+    </div>
+
+    <h3 class="section-heading">Professional Information</h3>
+    <div class="form-columns">
+      <div class="form-column">
+        <label>Educational Qualification</label><input type="text"><br>
+        <label>Hobby</label><input type="text"><br>
+        <label>New Password</label><input type="password"><br>
+      </div>
+      <div class="form-column">
+        <label>Work</label><input type="text"><br>
+        <label>Location</label><input type="text"><br>
+      </div>
+    </div>
+
+    <div class="upload-section">
+  <div class="upload-row">
+    <label>Upload your Profile Photo</label><button class="upload-btn">Choose Profile Photo</button>
+  </div>
+  <br>
+
+  <div class="upload-row">
+    <lable>Upload your Horoscope</lable><button class="upload-btn">Choose Horoscope Photo</button>
+  </div>
+</div>
+
+    <div class="submit-section">
+      <button class="submit-btn">Register Now</button>
+    </div>
+  </div>
+</section>
+<script>
+    function toggleExploreCard() {
+  const card = document.getElementById('exploreCard');
+  card.style.display = card.style.display === 'block' ? 'none' : 'block';
+}
+
+function closeExploreCard() {
+  document.getElementById('exploreCard').style.display = 'none';
+}
+</script>
+
+
+<!-- JavaScript -->
+  <script>
+    function showFAQ() {
+      document.getElementById('faqCard').style.display = 'block';
+    }
+
+    function closeFAQ() {
+      document.getElementById('faqCard').style.display = 'none';
+    }
+
+    function toggleAnswer(el) {
+      const answer = el.nextElementSibling;
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function showContact() {
+      document.getElementById('contactCard').style.display = 'block';
+    }
+
+    function closeContact() {
+      document.getElementById('contactCard').style.display = 'none';
+    }
+  </script>
+</body>
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-column">
+      <h3>Get In Touch</h3>
+      <p><i class="fas fa-map-marker-alt"></i>🏠 123 Road, Chennai</p>
+      <p><i class="fas fa-phone"></i> 📞9876543210</p>
+      <p><i class="fas fa-envelope"></i> 📧 abcmatrimony@gmail.com</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Resource</h3>
+      <p>About Us</p>
+      <p>Contact Us</p>
+      <p>Guide</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Support</h3>
+      <p>Help Center</p>
+      <p>Safety Information</p>
+      <p>Cancellation Options</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <img src="in.jpg" alt="Instagram">
+        <img src="wts.webp" alt="WhatsApp">
+        <img src="face.webp" alt="Facebook">
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Download Our App</h3>
+      <div class="app-icons">
+        <img src="go.webp" alt="Google Play">
+        <img src="ap.webp" alt="App Store">
+      </div>
+    </div>
+  </div>
+</footer>
+</html>

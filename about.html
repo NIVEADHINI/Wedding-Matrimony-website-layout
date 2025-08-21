@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wedding Matrimony</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #140d60;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 45px;
+      margin-right: 10px;
+    }
+
+    .logo-text {
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .nav-items {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-items a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .nav-items a:hover {
+      background-color: #ADD8E6;
+      border: 1px solid #0056b3;
+    }
+
+    /* Cards */
+    .card {
+      position: fixed;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #e6f2ff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 600px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .close-btn {
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .faq-container, .contact-container {
+      border: 2px solid #d6b3ff;
+      margin-top: 15px;
+      padding: 10px;
+      background-color: white;
+    }
+
+    .faq-item {
+      margin-bottom: 10px;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 5px;
+    }
+
+    .contact-form {
+      display: flex;
+      gap: 20px;
+    }
+
+    .contact-form img {
+      width: 200px;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .form-fields {
+      flex: 1;
+    }
+
+    .form-fields label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .form-fields input, .form-fields textarea {
+      width: 100%;
+      padding: 8px;
+      background-color: #e0e0e0;
+      border: none;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+
+    .send-btn {
+      margin-top: 10px;
+      background-color: #007BFF;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Hidden by default */
+    #faqCard, #contactCard {
+      display: none;
+    }
+    /* Mobile Devices (max-width: 600px) */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-items {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .nav-items a {
+    width: 100%;
+    text-align: left;
+  }
+
+  .logo-text {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
+  .card {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .contact-form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-form img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+  }
+
+  .form-fields {
+    width: 100%;
+  }
+
+  .form-fields label {
+    float: none;
+    text-align: left;
+  }
+}
+
+/* Tablets (max-width: 900px) */
+@media (max-width: 900px) {
+  .nav-items {
+    gap: 15px;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .contact-form {
+    flex-direction: column;
+  }
+
+  .form-fields {
+    width: 100%;
+  }
+}
+/* Main Navbar */
+.main-navbar {
+  background-color: #e4e4e9;
+  color: #141D60;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo-text1 {
+  font-weight: bold;
+  font-size: 20px;
+  color: #141D60;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #0d1340;
+}
+
+.register-btn {
+  background-color: #141D60;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.register-btn:hover {
+  background-color: #0d1340;
+}
+
+/* Explore Card */
+.explore-card {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  border: 2px solid #141D60;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 1000px;
+  padding: 20px;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.explore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.explore-title {
+  text-align: center;
+  color: #141D60;
+  flex: 1;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  color: #141D60;
+}
+
+/* Grid Layout */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Explore Items */
+.explore-item {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #141D60;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.explore-item:hover {
+  transform: scale(1.03);
+}
+
+.explore-item img {
+  width: 100%;
+  height: 180px; /* Fixed height for uniformity */
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.explore-item h3 {
+  margin: 5px 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.explore-item p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.explore-item button {
+  background-color: #141D60;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.explore-item button:hover {
+  background-color: #0d1340;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .main-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-right {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-card {
+    width: 95%;
+  }
+}
+.footer {
+  background-color: #141D60;
+  color: white;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.footer-column {
+  flex: 1 1 200px;
+  margin: 10px;
+}
+
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: white;
+}
+
+.footer-column p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer-column i {
+  margin-right: 8px;
+}
+
+.social-icons img
+{
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  vertical-align: middle;
+  border-radius: 5px;
+}
+.app-icons img {
+  width: 100px;
+  height: 50px;
+  margin-right: 10px;
+  vertical-align: middle;
+  border-radius: 5px;
+}
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-column {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .social-icons img,
+  .app-icons img {
+    width: 40px;
+    height: 40px;
+    margin-right: 15px;
+  }
+
+  .footer-column h3 {
+    font-size: 16px;
+  }
+
+  .footer-column p {
+    font-size: 13px;
+  }
+}
+.matrimony-banner {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('abb1.webp'); /* Main banner image */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Optional overlay */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 60px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.banner-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 600px;
+  color: white;
+}
+
+.text-left .tagline {
+  font-size: 18px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.text-left .title {
+  font-size: 48px;
+  line-height: 1.2;
+  color: white;
+}
+
+.text-left .highlight {
+  color: #007bff; /* Blue */
+}
+
+.text-left .subtitle {
+  font-size: 20px;
+  margin-top: 10px;
+  color: white;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.form-row select {
+  padding: 10px;
+  background-color: white;
+  color: grey;
+  border: none;
+  border-radius: 6px;
+  min-width: 150px;
+}
+
+.search-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.corner-img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 150px; /* adjust as needed */
+  height: auto;
+  pointer-events: none; /* optional: prevents accidental clicks */
+  z-index: 10;
+  background-color: transparent;
+}
+.promo-section {
+  position: relative;
+  padding: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.center-text h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.center-text .black {
+  color: black;
+}
+
+.center-text .blue {
+  color: #007BFF;
+}
+
+.corner-text {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  text-align: left;
+  font-size: 1.2em;
+}
+
+.corner-text .black {
+  color: black;
+  font-weight: bold;
+}
+
+.corner-text .blue {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+.match-section {
+  position: relative;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.center-heading h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.center-heading .black {
+  color: black;
+}
+
+.center-heading .blue {
+  color: #007BFF;
+}
+
+.center-heading hr {
+  width: 60px;
+  margin: 10px auto;
+  border: 2px solid #007BFF;
+}
+
+.corner-text1 {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  text-align: left;
+  font-size: 1.5em;
+}
+
+.corner-text1 .black {
+  color: black;
+  font-weight: bold;
+}
+
+.corner-text1 .blue {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+.card-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+/* Card base */
+.match-card {
+  width: 220px;
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Slanted gradient effect */
+.match-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(135deg, rgba(0,0,0,0.2), transparent);
+  transform: rotate(-10deg);
+  z-index: 0;
+}
+
+/* Card content */
+.card-title {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-info {
+  font-size: 1em;
+  color: #007BFF;
+  position: relative;
+  z-index: 1;
+}
+
+.rocket-icon {
+  width: 50px;
+  height: 50px;
+  background: black;
+  border-radius: 50%;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  position: relative;
+  z-index: 1;
+}
+
+/* Card colors */
+.red-card {
+  background: #ff4d4d;
+}
+
+.silver-card {
+  background: #c0c0c0;
+}
+
+.gold-card {
+  background: #ffd700;
+}
+.heading-wrapper {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.main-heading {
+  font-size: 2.5em;
+}
+
+.get-plan-left {
+  text-align: left;
+  margin-left: 40px;
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.get-plan-left .black {
+  color: black;
+}
+
+.get-plan-left .blue {
+  color: #007BFF;
+}
+.hero-banner {
+  position: relative;
+  background-image: url("hb1.jpg");
+  background-repeat: no-repeat;
+  background-position: right;
+  align-items: right;
+  width: 100%;
+  height: 500px;
+  background-color: #e0f7e0;
+  overflow: hidden;
+}
+
+.banner-shade {
+  background-color: rgba(144, 238, 144, 0.6);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.banner-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.intro-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.badge-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.highlight-text h2 {
+  font-size: 1.8em;
+  margin: 0;
+}
+
+.text-black {
+  color: black;
+  font-weight: bold;
+}
+
+.text-blue {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+.highlight-text p {
+  margin-top: 5px;
+  font-size: 1em;
+  color: black;
+}
+
+.image-panel img {
+  width: 200px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Cards */
+.benefit-row {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
+
+.matrimony-card {
+  background: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  width: 200px;
+  margin-top: 50PX;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.matrimony-card img {
+  width: 50%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.matrimony-card h3 {
+  font-size: 1.2em;
+  margin-bottom: 8px;
+  color: black;
+}
+
+.matrimony-card p {
+  font-size: 0.95em;
+  color: #333;
+  line-height: 1.4em;
+}
+
+.matrimony-showcase {
+  background-color: #f9f9f9;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.matrimony-wrapper {
+  background-color: #f7efef;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.matrimony-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Left Panel */
+.image-stack {
+  position: relative;
+  width: 45%;
+  min-width: 300px;
+}
+
+.accent-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 6px solid yellow;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.blue-sphere {
+  width: 100px;
+  height: 100px;
+  background-color: blue;
+  border-radius: 50%;
+}
+
+.photo-box {
+  width: 350px;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 20px;
+  position: relative;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.base-photo {
+  margin-top: -200px;
+}
+
+.floating-card {
+  position: absolute;
+  bottom: -60px;
+  right: -20px;
+  border: 6px solid white;
+  z-index: 2;
+}
+
+.dot-marker {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+/* Right Panel */
+.info-panel {
+  width: 50%;
+  min-width: 300px;
+}
+
+.intro-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.main-title {
+  color: black;
+  font-weight: bold;
+}
+
+.blue-heading {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+.inline-logo {
+  width: 70px;
+  height: 70px;
+  background-color: transparent;
+}
+
+.highlight-text,
+.content-text {
+  margin: 20px 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+.start-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #007BFF;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.text-black {
+  color: black;
+}
+
+.contact-section {
+  margin-top: 30px;
+}
+
+.support-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.icon-bubble {
+  width: 40px;
+  height: 40px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.icon-bubble img {
+  width: 24px;
+  height: 24px;
+}
+.testimonial-section {
+  background-color: #f9f9f9;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.testimonial-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.testimonial-header h2 {
+  font-size: 2em;
+  margin: 0;
+}
+
+.text-black {
+  color: black;
+  font-weight: bold;
+}
+
+.header-icon {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  top: 0;
+  left: 65%;
+  transform: translateX(50%);
+}
+
+.testimonial-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* Cards */
+.testimonial-cards {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+  width: 60%;
+}
+
+.review-card {
+  background-color: white;
+  border: 2px solid #007BFF;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.review-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  background-color: white;
+  margin-bottom: 10px;
+}
+
+.user-name {
+  font-size: 1.2em;
+  color: black;
+  margin-bottom: 10px;
+}
+
+.review-text {
+  font-size: 0.95em;
+  color: black;
+  line-height: 1.5;
+}
+
+.read-more {
+  color: red;
+  font-weight: bold;
+}
+
+/* Review Summary */
+.review-summary {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.summary-title {
+  font-size: 1.5em;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.text-blue {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+.rating {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+
+.stars {
+  font-size: 1.5em;
+}
+
+.score {
+  margin-left: 10px;
+  color: #333;
+}
+
+.view-all-btn {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.how-it-works {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+}
+
+.background-image {
+  width: 50%;
+  height: 50%;
+  display: block;
+  border-radius: 12px;
+  margin-left: 200px;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.0em;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.black-text {
+  color: black;
+}
+
+.blue-text {
+  color: #007BFF;
+}
+.process-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 40px 30px;
+  background-color: #ebedf1;
+  border-radius: 20px;
+  margin: 30px auto;
+  max-width: 900px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+/* Corner Borders */
+.process-container::before,
+.process-container::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 6px solid #007BFF;
+}
+
+.process-container::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.process-container::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+/* Left & Right Side */
+.process-side {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.step-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+/* Center Line with Circles */
+.process-line {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  position: relative;
+  height: 100%;
+}
+
+.line {
+  width: 6px;
+  height: 40px;
+  background-color: #007BFF;
+  border: 1px solid white;
+  margin: 20px 0;
+}
+
+.circle {
+  width: 30px;
+  height: 30px;
+  background-color: #007BFF;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+.circle.small {
+  width: 15px;
+  height: 15px;
+  border: 2px solid white;
+}
+.recent-married-section {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 2em;
+  margin: 0;
+}
+
+.text-black {
+  color: black;
+  font-weight: bold;
+}
+
+.text-blue {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+.heading-icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* Card Scroll Wrapper */
+.card-scroll-wrapper {
+  overflow-x: hidden;
+  cursor: pointer;
+}
+
+.card-row {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.5s ease;
+}
+
+/* Individual Cards */
+.couple-card {
+  min-width: 190px;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.couple-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.biodata-row-section {
+  padding: 40px 20px;
+  background-color: #fefefe;
+  display: flex;
+  justify-content: center;
+}
+
+.biodata-row {
+  display: flex;
+  gap: 20px;
+  border: 1px solid grey;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 1000px;
+  width: 100%;
+  background-color: #fff;
+}
+
+.biodata-box {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-right: 1px solid #ccc;
+}
+
+.biodata-box:last-child {
+  border-right: none;
+}
+
+.biodata-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  object-fit: contain;
+}
+
+.biodata-box p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.biodata-box strong {
+  font-size: 18px;
+  color: #007BFF;
+}
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo">
+      <div class="logo-text">Wedding Matrimony</div>
+    </div>
+    <div class="nav-items">
+      <a href="about.html">About</a>
+      <a href="#" onclick="showFAQ()">FAQ</a>
+      <a href="#" onclick="showContact()">Contact</a>
+      <a href="acc.html">👤</a>
+    </div>
+  </div>
+
+  <!-- FAQ Card -->
+  <div id="faqCard" class="card">
+    <div class="card-header">
+      <div>Frequently Asked Questions</div>
+      <div class="close-btn" onclick="closeFAQ()">X</div>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">How Matrimony Work? <span>+</span></div>
+        <div class="faq-answer">Printing and typesetting industry?</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Why do we use it? <span>+</span></div>
+        <div class="faq-answer">There are many variations of passages?</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Where can I get Some? <span>+</span></div>
+        <div class="faq-answer">You can find it online or in design libraries.</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Where Can I get? <span>+</span></div>
+        <div class="faq-answer">You can find it online or in design libraries.</div>
+      </div>
+      <hr>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">Ther is many Numbers of customer? <span>+</span></div>
+        <div class="faq-answer">You can find it online or in design libraries.</div>
+      </div>
+      <hr>
+    </div>
+  </div>
+
+  <!-- Contact Card -->
+  <div id="contactCard" class="card">
+    <div class="card-header">
+      <div style="color: #007BFF;">CONTACT TO US EASY AND FAST</div>
+      <div class="close-btn" onclick="closeContact()">X</div>
+    </div>
+    <div class="contact-container">
+      <div class="contact-form">
+        <img src="c1.jpeg" alt="Contact Image">
+        <div class="form-fields">
+          <label>Name</label>
+          <input type="text">
+          <label>Phone</label>
+          <input type="text">
+          <label type="text">Mail-Id</label>
+          <input type="text">
+          <label>Message</label>
+          <textarea rows="4"></textarea>
+          <button class="send-btn">Send Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Navigation Bar -->
+<div class="main-navbar">
+  <div class="navbar-left">
+    <img src="logo.png" alt="Logo" class="logo-img">
+    <span class="logo-text1">Wedding Matrimony</span>
+  </div>
+    <div class="navbar-right">
+    <div class="nav-item" onclick="toggleExploreCard()">Explore ▼</div>
+    <a href="plans.html" class="nav-item">Plans</a>
+    <a href="gall.html" class="nav-item">Gallery</a>
+<a href="dash.html" class="nav-item">Dashboard</a>
+<a href="reg.html" class="register-btn">Registration</a>
+  </div>
+</div>
+
+
+<!-- Explore Dropdown Card -->
+<div id="exploreCard" class="explore-card">
+  <div class="explore-header">
+    <div class="close-btn" onclick="closeExploreCard()">X</div>
+    <h2 class="explore-title">Explore Categories</h2>
+  </div>
+  <div class="explore-grid">
+    <div class="explore-item rainbow">
+      <img src="n11.png" alt="Profile">
+      <h3>Browser Profile</h3>
+      <p>1200000+ Profiles</p>
+      <button>More Details</button>
+    </div>
+    <div class="explore-item rainbow">
+      <img src="n2.webp" alt="Wedding">
+      <h3>Wedding Page</h3>
+      <p>Make Reservation</p>
+      <button>More Details</button>
+    </div>
+    <div class="explore-item rainbow">
+      <img src="n3.webp" alt="Services">
+      <h3>All Service</h3>
+      <p>Catering, Stage Decore, Etc.</p>
+      <button>More Details</button>
+    </div>
+    <div class="explore-item rainbow">
+      <img src="n4.png" alt="Join">
+      <h3>Join Us</h3>
+      <p>Join Us for More</p>
+      <button>More Details</button>
+    </div>
+  </div>
+</div>
+
+<section class="matrimony-banner">
+  <div class="banner-overlay">
+    <div class="banner-content">
+      <div class="text-left">
+        <p class="tagline">#01 Matrimony</p>
+        <h1 class="title">
+          FIND YOUR <br>
+          <span class="highlight">RIGHT MATCH</span> HERE
+        </h1>
+        <p class="subtitle">Most Trusted Matrimony In the World</p>
+      </div>
+
+      <div class="form-row">
+        <button class="search-btn">Search</button>
+ <select>
+          <option>I'm Looking For</option>
+        </select>
+        <select>
+          <option>Marital</option>
+        </select>
+        <select>
+          <option>Select an</option>
+        </select>
+      </div>
+    </div>
+
+    <img src="abbc1.jpg" alt="Corner Decoration" class="corner-img">
+  </div>
+</section>
+
+<section class="match-section">
+  <div class="heading-wrapper">
+    <h2 class="main-heading">
+      <span class="black">Find Your</span>
+      <span class="blue">Special Someone</span>
+    </h2>
+    <hr>
+  </div>
+
+  
+  <div class="card-row">
+    <div class="get-plan-left">
+    <span class="black">GET</span><br>
+    <span class="blue">PLAN</span>
+  </div>
+  
+    <!-- BRONCE Card -->
+    <div class="match-card red-card">
+      <h3 class="card-title">BRONCE</h3>
+      <p class="card-info">100 Profile View</p>
+      <div class="rocket-icon">🚀</div>
+    </div>
+
+    <!-- SILVER Card -->
+    <div class="match-card silver-card">
+      <h3 class="card-title blue">SILVER</h3>
+      <p class="card-info">500 Profile View</p>
+      <div class="rocket-icon">🚀</div>
+    </div>
+
+    <!-- GOLD Card -->
+    <div class="match-card gold-card">
+      <h3 class="card-title blue">GOLD</h3>
+      <p class="card-info">100 Profile View</p>
+      <div class="rocket-icon">🚀</div>
+    </div>
+  </div>
+</section>
+
+<section class="hero-banner">
+  <div class="banner-shade">
+    <div class="banner-body">
+      <!-- Left side: image + text -->
+      <div class="intro-block">
+        <img src="hb2.png" alt="Why Choose Us" class="badge-icon">
+        <div class="highlight-text">
+          <h2>
+            <span class="text-black">WHY YOU</span>
+            <span class="text-blue">CHOOSE</span>
+            <span class="text-black">US?</span>
+          </h2>
+          <p class="text-black">Most Trusted And Premium Matrimony</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-left cards -->
+    <div class="benefit-row">
+      <!-- Card 1 -->
+      <div class="matrimony-card">
+        <img src="abo1.png" alt="Genuine Profiles">
+        <h3 class="text-black">Genuine Profiles</h3>
+        <p>Contact Genuine Profile<br>with 100% Verification<br><span class="text-black">Mobile</span></p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="matrimony-card">
+        <img src="abo2.png" alt="Most Trusted">
+        <h3 class="text-black">Most Trusted</h3>
+        <p>Contact Genuine Profile<br>with 100% Verification<br><span class="text-black">Mobile</span></p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="matrimony-card">
+        <img src="abo3.png" alt="1600+ Weddings">
+        <h3 class="text-black">1600+ Weddings</h3>
+        <p>Contact Genuine Profile<br>with 100% Verification<br><span class="text-black">Mobile</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="matrimony-wrapper">
+  <div class="matrimony-grid">
+    
+    <!-- Left Panel -->
+    <div class="image-stack">
+      <!-- Decorative Circle -->
+      <div class="accent-circle">
+        <div class="blue-sphere"></div>
+      </div>
+
+      <!-- First Image Card -->
+      <div class="photo-box base-photo">
+        <img src="abp1.jpg" alt="Couple" />
+      </div>
+
+      <!-- Second Image Overlapping -->
+      <div class="photo-box floating-card">
+        <img src="abp2.jpeg" alt="Ring" />
+        <div class="dot-marker"></div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="info-panel">
+      <div class="intro-header">
+        <h2>
+          <span class="main-title">WELCOME TO</span><br>
+          <span class="blue-heading">WEDDING MATRIMONY</span>
+        </h2>
+        <img src="wdl.jpg" alt="Logo" class="inline-logo" />
+      </div>
+
+      <p class="highlight-text">
+        <strong>BEST WEDDING MATRIMONY</strong> — It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
+      </p>
+
+      <p class="content-text">
+        There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.
+      </p>
+
+      <a href="#" class="start-link">CLICK HERE <span class="text-black">to start your matrimony service</span></a>
+
+      <div class="contact-section">
+        <div class="support-item">
+          <div class="icon-bubble">
+            <img src="mail.jpg" alt="Phone" />
+          </div>
+          <span>Get Support: bcweddingmatrimony@gmail.com</span>
+        </div>
+        <div class="support-item">
+          <div class="icon-bubble">
+            <img src="phone.webp" alt="Enquiry" />
+          </div>
+          <span>Enquiry: 9876543210</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="testimonial-section">
+  <div class="testimonial-header">
+    <h2>
+      <span class="text-black">1500+ TRUSTED</span>
+      <span class="text-black">CUSTOMERS</span>
+    </h2>
+    <img src="tc1.jpg" alt="Trust Icon" class="header-icon" />
+  </div>
+
+  <div class="testimonial-content">
+    <!-- Left: Two Cards -->
+    <div class="testimonial-cards">
+      <!-- Card 1 -->
+      <div class="review-card">
+        <img src="nt4.png" alt="Riya" class="review-image" />
+        <h3 class="user-name">Riya</h3>
+        <p class="review-text">
+          I found my match on jai bharat.com in one month. Not yet married but going steady with him. Cheers to her fairy tales...
+          <span class="read-more">Read more</span>
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="review-card">
+        <img src="pg3.png" alt="Riya" class="review-image" />
+        <h3 class="user-name">Riya</h3>
+        <p class="review-text">
+          I found my match on jai bharat.com in one month. Not yet married but going steady with him. Cheers to her fairy tales...
+          <span class="read-more">Read more</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Review Summary -->
+    <div class="review-summary">
+      <h3 class="summary-title">
+        Matrimony<br>Service<br>
+        <span class="text-blue">Customer Reviews</span>
+      </h3>
+      <div class="rating">
+        <span class="stars text-blue">★★★★★</span>
+        <span class="score">4.5/5</span>
+      </div>
+      <button class="view-all-btn">View All</button>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <div class="image-container">
+    <img src="how.png" alt="How It Works" class="background-image" />
+    <div class="overlay-text">
+      <span class="black-text">HOW IT </span><span class="blue-text">WORKED</span>
+    </div>
+  </div>
+</section>
+
+<section class="process-container">
+  <!-- Left Side -->
+  <div class="process-side left">
+    <div class="step">
+      <img src="wdl.jpg" alt="Register" class="step-icon" />
+      <h3>👉Register</h3>
+      <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
+    </div>
+    <div class="step">
+      <img src="hw2.jpg" alt="Send Interest" class="step-icon" />
+      <h3>👉Send Interest</h3>
+      <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
+    </div>
+    <div class="step">
+      <img src="tc1.jpg" alt="Start Chat" class="step-icon" />
+      <h3>👉Start Chat</h3>
+      <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
+    </div>
+  </div>
+
+  <!-- Center Line with Circles -->
+  <div class="process-line">
+    <div class="circle"></div>
+    <div class="line"></div>
+    <div class="circle small"></div>
+    <div class="line"></div>
+    <div class="circle small"></div>
+    <div class="line"></div>
+    <div class="circle"></div>
+  </div>
+
+  <!-- Right Side -->
+  <div class="process-side right">
+    <div class="step">
+      <img src="hb2.png" alt="Find Match" class="step-icon" />
+      <h3>👉Find your Match</h3>
+      <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
+    </div>
+    <div class="step">
+      <img src="pb1.png" alt="Profile Info" class="step-icon" />
+      <h3>👉Get Profile Info</h3>
+      <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
+    </div>
+    <div class="step">
+      <img src="hw6.jpg" alt="Getting Married" class="step-icon" />
+      <h3>👉Getting married</h3>
+      <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
+    </div>
+  </div>
+</section>
+<section class="recent-married-section">
+  <div class="section-heading">
+    <h2>
+      <span class="text-black">RECENT MARRIED</span>
+      <span class="text-blue">COUPLES</span>
+    </h2>
+    <img src="hom1.jpg" alt="Couple Icon" class="heading-icon" />
+  </div>
+
+  <div class="card-scroll-wrapper" onclick="scrollCards()">
+    <div class="card-row" id="cardRow">
+      <div class="couple-card"><img src="co1.jpg" alt="Couple 1" /></div>
+      <div class="couple-card"><img src="co2.jpg" alt="Couple 2" /></div>
+      <div class="couple-card"><img src="co3.jpg" alt="Couple 3" /></div>
+      <div class="couple-card"><img src="co4.jpg" alt="Couple 4" /></div>
+      <div class="couple-card"><img src="co5.jpg" alt="Couple 5" /></div>
+      <div class="couple-card"><img src="co6.jpg" alt="Couple 6" /></div>
+    </div>
+  </div>
+</section>
+<section class="biodata-row-section">
+  <div class="biodata-row">
+    <div class="biodata-box">
+      <img src="bb1.webp" alt="Icon" class="biodata-icon" />
+      <p>Total Groom & Bride Biodatas<br><strong>4450+</strong></p>
+    </div>
+    <div class="biodata-box">
+      <img src="bb2.webp" alt="Icon" class="biodata-icon" />
+      <p>Total Groom Biodatas<br><strong>2325+</strong></p>
+    </div>
+    <div class="biodata-box">
+      <img src="bb3.avif" alt="Icon" class="biodata-icon" />
+      <p>Total Bride Biodatas<br><strong>2125+</strong></p>
+    </div>
+    <div class="biodata-box">
+      <img src="abo3.png" alt="Icon" class="biodata-icon" />
+      <p>Total Successful Marriages<br><strong>1500+</strong></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  let scrolled = false;
+  function scrollCards() {
+    const row = document.getElementById('cardRow');
+    if (!scrolled) {
+      row.style.transform = 'translateX(-400px)';
+      scrolled = true;
+    } else {
+      row.style.transform = 'translateX(0)';
+      scrolled = false;
+    }
+  }
+</script>
+
+
+<script>
+    function toggleExploreCard() {
+  const card = document.getElementById('exploreCard');
+  card.style.display = card.style.display === 'block' ? 'none' : 'block';
+}
+
+function closeExploreCard() {
+  document.getElementById('exploreCard').style.display = 'none';
+}
+</script>
+<!-- JavaScript -->
+  <script>
+    function showFAQ() {
+      document.getElementById('faqCard').style.display = 'block';
+    }
+
+    function closeFAQ() {
+      document.getElementById('faqCard').style.display = 'none';
+    }
+
+    function toggleAnswer(el) {
+      const answer = el.nextElementSibling;
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function showContact() {
+      document.getElementById('contactCard').style.display = 'block';
+    }
+
+    function closeContact() {
+      document.getElementById('contactCard').style.display = 'none';
+    }
+  </script>
+</body>
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-column">
+      <h3>Get In Touch</h3>
+      <p><i class="fas fa-map-marker-alt"></i>🏠 123 Road, Chennai</p>
+      <p><i class="fas fa-phone"></i> 📞9876543210</p>
+      <p><i class="fas fa-envelope"></i> 📧 abcmatrimony@gmail.com</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Resource</h3>
+      <p>About Us</p>
+      <p>Contact Us</p>
+      <p>Guide</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Support</h3>
+      <p>Help Center</p>
+      <p>Safety Information</p>
+      <p>Cancellation Options</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <img src="in.jpg" alt="Instagram">
+        <img src="wts.webp" alt="WhatsApp">
+        <img src="face.webp" alt="Facebook">
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Download Our App</h3>
+      <div class="app-icons">
+        <img src="go.webp" alt="Google Play">
+        <img src="ap.webp" alt="App Store">
+      </div>
+    </div>
+  </div>
+</footer>
+</html>
